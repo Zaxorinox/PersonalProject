@@ -1,0 +1,23 @@
+# Here Where you add the name of the stage, you can as much as you cant of stages
+name: Super-Linter
+
+# Every workflow must to have a trigger(event), which here based on the push to the branch
+on: push
+
+# Here where you put you steps and action of jobs that you want to be done on you stage
+jobs:
+  super-lint:
+    name: Lint code base
+    runs-on: ubuntu-latest # This part is where you declare your runner OS
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+        # This first Action
+
+      - name: Run Super-Linter
+        uses: github/super-linter@v4
+        env:
+          DEFAULT_BRANCH: main
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # This is the second Action
+        
