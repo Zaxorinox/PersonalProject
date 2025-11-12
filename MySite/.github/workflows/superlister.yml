@@ -17,7 +17,6 @@ jobs:
       - name: Run Super-Linter
         uses: github/super-linter@v4
         env:
-          DEFAULT_BRANCH: main
+          DEFAULT_BRANCH: premain
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         # This is the second Action
-        
